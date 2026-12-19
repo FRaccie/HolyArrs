@@ -98,7 +98,10 @@ var musicBitrates = map[int]bool{32: true, 48: true, 64: true, 80: true, 96: tru
 
 var musicOther = setOf("vbr", "cbr", "v0", "v1", "v2", "apx", "aps", "kbps", "kbit", "log", "cue", "lossless", "hires",
 	"proper", "repack", "scene", "discography", "discografia", "diskografie", "image", "img", "transcode", "transcoded",
-	"sample", "password", "passworded", "khz", "bit", "24bit", "16bit")
+	"sample", "password", "passworded", "khz", "bit", "24bit", "16bit",
+	// Packaging says how a copy is sold, not which album it is: a
+	// "-Digipak-" segment or "(Digipak)" stays out of the album name.
+	"digipak", "digipack", "digibook", "digisleeve", "mediabook", "jewelcase")
 
 // MusicInfo is what an album Release name says.
 type MusicInfo struct {

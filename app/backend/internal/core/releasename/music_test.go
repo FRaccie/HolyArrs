@@ -333,6 +333,23 @@ func TestMusicTitleWordIsNotAFormat(t *testing.T) {
 	}
 }
 
+// A packaging word (Digipak, Mediabook) says how a copy is sold, not which
+// album it is, so it never ends up in the album name.
+func TestMusicPackagingWords(t *testing.T) {
+	for _, n := range []string{
+		"Velvet_Cartography-Low_Tide_Atlas-Digipak-CD-FLAC-2019-SPOOLHEAD",
+		"Velvet Cartography-Low Tide Atlas-Digipak-CD-FLAC-2019-SPOOLHEAD",
+		"Velvet_Cartography-Low_Tide_Atlas-Digipack-CD-FLAC-2019-SPOOLHEAD",
+		"Velvet_Cartography-Low_Tide_Atlas-Mediabook-CD-FLAC-2019-SPOOLHEAD",
+		"Velvet Cartography - Low Tide Atlas (Digipak) (2019) [FLAC]",
+	} {
+		m := Parse(n, Hints{Music: true}).Music
+		if m == nil || m.Artist != "Velvet Cartography" || m.Album != "Low Tide Atlas" {
+			t.Errorf("%s: %+v", n, m)
+		}
+	}
+}
+
 // AIFF is a lossless format word.
 func TestMusicAIFFIsLossless(t *testing.T) {
 	for _, n := range []string{"Artist - Album (2020) [AIFF]", "Artist - Album (2020) AIF"} {
